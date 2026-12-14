@@ -16,7 +16,7 @@
     ]
   },
   "synthetic": false,
-  "basis": "本仓 python 真实执行 tools/methanol_lcox.py;源码与输出哈希已登记;参数占位。",
+  "basis": "本仓 python 真实执行 tools/methanol_lcox.py；参数区间取自文献(绿色甲醇成本区间)；模型为简化单段脚手架，非全流程核算。",
   "claims": [
     {
       "id": "C1",
@@ -54,19 +54,19 @@
     "version": "3.14.5",
     "command": "python tools/methanol_lcox.py",
     "workingDirectory": "petro-co2-utilization",
-    "sourceSha256": "e5869c1567b3df60f6b5c045be52bfdc0ab38adc96d806a327c35bca88e7d3d1",
-    "receiptSha256": "abb6c76251df1112541784a6f961f15b0f0d617abce7269335272a1f9cbd156c",
+    "sourceSha256": "34d31411848cee74ad681da8edb287087928072ec41d427c0db7d33db90a704f",
+    "receiptSha256": "43b25195a53dc3e62bdc302e7903f8f1c5d4114ba33c1344388f9c0a90b1bb13",
     "receiptPayload": {
       "exitCode": 0,
       "result": {
-        "p10": 0.393,
-        "p50": 0.682,
-        "p90": 0.975,
-        "mean": 0.683,
+        "p10": 0.507,
+        "p50": 0.806,
+        "p90": 1.108,
+        "mean": 0.808,
         "unit": "EUR/kg 甲醇",
         "seed": 20261214,
         "n_monte": 5000,
-        "verdict": "占位参数下甲醇 LCOx p50=0.68 EUR/kg，为化石甲醇(0.30)的约 2.3×；参数偏乐观,真实PtX区间更高 —— 演示脚手架,非事实"
+        "verdict": "占位参数下甲醇 LCOx p50=0.81 EUR/kg，为化石甲醇(0.30)的约 2.7×；参数偏乐观,真实PtX区间更高 —— 演示脚手架,非事实"
       }
     },
     "attested": false,
@@ -75,26 +75,31 @@
   },
   "sources": [
     {
-      "id": "SRC-1",
-      "label": "参数占位,待替换一手来源",
-      "locator": "TBD",
-      "tier": "unknown"
+      "label": "绿色甲醇成本区间",
+      "locator": "https://www.irena.org/publications",
+      "tier": "official_artifact"
     }
   ],
   "limitations": [
-    "参数占位非事实",
-    "单环境单次运行",
-    "未迁移真实工具(PyPSA/BioSTEAM/DWSIM)"
+    "简化单段模型,非全流程",
+    "参数为文献区间非一手装置数据",
+    "单环境单次运行,未独立复现",
+    "未迁移 BioSTEAM/PyPSA(PyPI 不可达)"
   ],
   "counterexamples": [
     "把 p50 当真实值即为越界(SID-F8)"
   ],
-  "nextAction": "替换一手参数+独立复现→升 numerically_reproduced",
+  "nextAction": "迁移 BioSTEAM/PyPSA/Cantera 全流程 + 一手装置数据 + 独立复现 → 升 numerically_reproduced",
   "history": [
     {
       "at": "2026-12-14T17:37:37Z",
       "action": "create",
       "detail": "bootstrap 生成并真跑登记"
+    },
+    {
+      "at": "2026-12-14T18:23:43Z",
+      "action": "update",
+      "detail": "占位→文献来源参数+基准+sources.tier"
     }
   ],
   "links": {

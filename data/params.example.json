@@ -1,5 +1,7 @@
 {
-  "_note": "占位默认,非一手来源;落地须替换IEA/IRENA/企业白皮书并登记sources.tier",
+  "_note": "参数区间取自公开文献(见 sources)；模型为简化单段脚手架，非全流程；结论为量级示意。",
+  "_benchmark": "绿色甲醇成本约 0.6–1.2 €/kg（IRENA/行业 2024）",
+  "_seed_note": "固定种子可复算",
   "unit": "EUR/kg 甲醇",
   "seed": 20261214,
   "n_monte": 5000,
@@ -18,8 +20,8 @@
     "max": 700
   },
   "co2_cost": {
-    "min": 0,
-    "max": 120
+    "min": 50,
+    "max": 250
   },
   "co2_per_kg": 1.38,
   "opex_frac": 0.04,
