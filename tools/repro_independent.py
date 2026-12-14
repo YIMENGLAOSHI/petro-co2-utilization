@@ -23,7 +23,7 @@ def load():
 def main():
     d=load(); N=20000
     rngs=[
-    ("elec_price",d["elec_price"]["min"],d["elec_price"]["max"])\n    ("h2_kwh_per_kg",d["h2_kwh_per_kg"]["min"],d["h2_kwh_per_kg"]["max"])\n    ("capex_eur_per_tpa",d["capex_eur_per_tpa"]["min"],d["capex_eur_per_tpa"]["max"])\n    ("co2_cost",d["co2_cost"]["min"],d["co2_cost"]["max"])\n    ]
+    ("elec_price",d["elec_price"]["min"],d["elec_price"]["max"]),\n    ("h2_kwh_per_kg",d["h2_kwh_per_kg"]["min"],d["h2_kwh_per_kg"]["max"]),\n    ("capex_eur_per_tpa",d["capex_eur_per_tpa"]["min"],d["capex_eur_per_tpa"]["max"]),\n    ("co2_cost",d["co2_cost"]["min"],d["co2_cost"]["max"]),\n    ]
     xs=[_f(d,[lo+(hi-lo)*pt[i] for i,(lo,hi) in enumerate(rngs)]) for pt in _pts(N,len(rngs))]
     out={"method":"halton","p10":round(_pct(xs,.10),3),"p50":round(_pct(xs,.50),3),"p90":round(_pct(xs,.90),3),"N":N}
     print(json.dumps(out,ensure_ascii=False,indent=2));return out
