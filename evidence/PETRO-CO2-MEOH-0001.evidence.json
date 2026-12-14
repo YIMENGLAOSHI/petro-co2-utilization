@@ -1,0 +1,108 @@
+{
+  "$schema": "https://github.com/yimeng2026/evidence-schema/blob/main/schemas/evidence-record.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "PETRO-CO2-MEOH-0001",
+  "title": "CO2+绿氢→甲醇 可复算脚手架一次真实运行(executed)",
+  "subject": "固定种子+占位参数下 methanol_lcox.py 能否运行并产出分布",
+  "level": "executed",
+  "levelClaim": {
+    "permits": [
+      "该脚手架在该环境该输入下真实运行并产出分布"
+    ],
+    "forbids": [
+      "数值为真实成本/收率",
+      "参数一手",
+      "可推广工业规模"
+    ]
+  },
+  "synthetic": false,
+  "basis": "本仓 python 真实执行 tools/methanol_lcox.py;源码与输出哈希已登记;参数占位。",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "脚本运行成功并产出分布",
+      "status": "supported",
+      "evidenceRefs": [
+        "MC-1"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "该分布代表真实工业数值",
+      "status": "refuted",
+      "evidenceRefs": []
+    }
+  ],
+  "scope": {
+    "domain": "CO2+绿氢→甲醇",
+    "validWithin": "占位参数+固定种子一次运行",
+    "excluded": [
+      "一手参数",
+      "工业规模",
+      "事实结论"
+    ]
+  },
+  "attestation": {
+    "kind": "machine_receipt",
+    "attester": "petro self-run",
+    "at": "2026-12-14T17:36:05Z",
+    "note": "本地真实执行,非独立复现"
+  },
+  "machineCheck": {
+    "id": "MC-1",
+    "tool": "python",
+    "version": "3.14.5",
+    "command": "python tools/methanol_lcox.py",
+    "workingDirectory": "petro-co2-utilization",
+    "sourceSha256": "e5869c1567b3df60f6b5c045be52bfdc0ab38adc96d806a327c35bca88e7d3d1",
+    "receiptSha256": "abb6c76251df1112541784a6f961f15b0f0d617abce7269335272a1f9cbd156c",
+    "receiptPayload": {
+      "exitCode": 0,
+      "result": {
+        "p10": 0.393,
+        "p50": 0.682,
+        "p90": 0.975,
+        "mean": 0.683,
+        "unit": "EUR/kg 甲醇",
+        "seed": 20261214,
+        "n_monte": 5000,
+        "verdict": "占位参数下甲醇 LCOx p50=0.68 EUR/kg，为化石甲醇(0.30)的约 2.3×；参数偏乐观,真实PtX区间更高 —— 演示脚手架,非事实"
+      }
+    },
+    "attested": false,
+    "axioms": [],
+    "dependencies": []
+  },
+  "sources": [
+    {
+      "id": "SRC-1",
+      "label": "参数占位,待替换一手来源",
+      "locator": "TBD",
+      "tier": "unknown"
+    }
+  ],
+  "limitations": [
+    "参数占位非事实",
+    "单环境单次运行",
+    "未迁移真实工具(PyPSA/BioSTEAM/DWSIM)"
+  ],
+  "counterexamples": [
+    "把 p50 当真实值即为越界(SID-F8)"
+  ],
+  "nextAction": "替换一手参数+独立复现→升 numerically_reproduced",
+  "history": [
+    {
+      "at": "2026-12-14T17:36:05Z",
+      "action": "create",
+      "detail": "bootstrap 生成并真跑登记"
+    }
+  ],
+  "links": {
+    "upstream": "https://github.com/yimeng2026/petro-registry"
+  },
+  "tags": [
+    "petro",
+    "executed",
+    "petro-co2-utilization"
+  ]
+}

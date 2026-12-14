@@ -1,0 +1,27 @@
+{
+  "_note": "占位默认,非一手来源;落地须替换IEA/IRENA/企业白皮书并登记sources.tier",
+  "unit": "EUR/kg 甲醇",
+  "seed": 20261214,
+  "n_monte": 5000,
+  "elec_price": {
+    "min": 20,
+    "max": 80
+  },
+  "h2_kwh_per_kg": {
+    "min": 50,
+    "max": 60
+  },
+  "meoh_h2_kg_per_kg": 0.19,
+  "meoh_elec_extra_kwh": 1.5,
+  "capex_eur_per_tpa": {
+    "min": 300,
+    "max": 700
+  },
+  "co2_cost": {
+    "min": 0,
+    "max": 120
+  },
+  "co2_per_kg": 1.38,
+  "opex_frac": 0.04,
+  "baseline_fossil_meoh": 0.3
+}
