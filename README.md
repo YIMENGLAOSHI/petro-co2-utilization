@@ -22,3 +22,9 @@ CO2→甲醇/C2+醇/烯烃 开放数据+统一测试标准+TEA
 - `tools/methanol_lcox.py`：纯stdlib蒙特卡洛(固定种子,报p10/p50/p90)
 - `data/result.json`：一次真实运行
 - `evidence/PETRO-CO2-MEOH-0001.evidence.json`：executed 级证据
+
+
+## 可复算件
+- `tools/methanol_lcox.py`：纯stdlib蒙特卡洛(固定种子,报p10/p50/p90)
+- `data/result.json`：一次真实运行
+- `evidence/PETRO-CO2-MEOH-0001.evidence.json`：executed 级证据

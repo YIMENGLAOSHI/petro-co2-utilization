@@ -45,7 +45,7 @@
   "attestation": {
     "kind": "machine_receipt",
     "attester": "petro self-run",
-    "at": "2026-12-14T17:36:05Z",
+    "at": "2026-12-14T17:37:37Z",
     "note": "本地真实执行,非独立复现"
   },
   "machineCheck": {
@@ -92,7 +92,7 @@
   "nextAction": "替换一手参数+独立复现→升 numerically_reproduced",
   "history": [
     {
-      "at": "2026-12-14T17:36:05Z",
+      "at": "2026-12-14T17:37:37Z",
       "action": "create",
       "detail": "bootstrap 生成并真跑登记"
     }
