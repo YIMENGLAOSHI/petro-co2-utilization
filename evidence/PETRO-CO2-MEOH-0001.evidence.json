@@ -86,6 +86,7 @@
     "单环境单次运行,未独立复现",
     "未迁移 BioSTEAM/PyPSA(PyPI 不可达)",
     "独立复算偏差>5%,未升级:rel=NA",
+    "独立复算偏差>5%,未升级:rel=NA",
     "独立复算偏差>5%,未升级:rel=NA"
   ],
   "counterexamples": [
@@ -115,6 +116,11 @@
     },
     {
       "at": "2026-12-14T18:50:25Z",
+      "action": "reproduce",
+      "detail": "Halton 独立复算 p50=None; agree=False -> level=executed"
+    },
+    {
+      "at": "2026-12-14T18:52:56Z",
       "action": "reproduce",
       "detail": "Halton 独立复算 p50=None; agree=False -> level=executed"
     }
