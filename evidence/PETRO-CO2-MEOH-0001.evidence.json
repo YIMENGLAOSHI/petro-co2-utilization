@@ -100,6 +100,11 @@
       "at": "2026-12-14T18:23:43Z",
       "action": "update",
       "detail": "占位→文献来源参数+基准+sources.tier"
+    },
+    {
+      "at": "2026-12-14T18:25:01Z",
+      "action": "update",
+      "detail": "占位→文献来源参数+基准+sources.tier"
     }
   ],
   "links": {
