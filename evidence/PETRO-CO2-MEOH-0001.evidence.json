@@ -84,7 +84,8 @@
     "简化单段模型,非全流程",
     "参数为文献区间非一手装置数据",
     "单环境单次运行,未独立复现",
-    "未迁移 BioSTEAM/PyPSA(PyPI 不可达)"
+    "未迁移 BioSTEAM/PyPSA(PyPI 不可达)",
+    "独立复算偏差>5%,未升级:rel=NA"
   ],
   "counterexamples": [
     "把 p50 当真实值即为越界(SID-F8)"
@@ -105,6 +106,11 @@
       "at": "2026-12-14T18:25:01Z",
       "action": "update",
       "detail": "占位→文献来源参数+基准+sources.tier"
+    },
+    {
+      "at": "2026-12-14T18:49:15Z",
+      "action": "reproduce",
+      "detail": "Halton 独立复算 p50=None; agree=False -> level=executed"
     }
   ],
   "links": {
