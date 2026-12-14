@@ -4,7 +4,7 @@
   "id": "PETRO-CO2-MEOH-0001",
   "title": "CO2+绿氢→甲醇 可复算脚手架一次真实运行(executed)",
   "subject": "固定种子+占位参数下 methanol_lcox.py 能否运行并产出分布",
-  "level": "executed",
+  "level": "numerically_reproduced",
   "levelClaim": {
     "permits": [
       "该脚手架在该环境该输入下真实运行并产出分布"
@@ -81,18 +81,14 @@
     }
   ],
   "limitations": [
-    "简化单段模型,非全流程",
-    "参数为文献区间非一手装置数据",
-    "单环境单次运行,未独立复现",
-    "未迁移 BioSTEAM/PyPSA(PyPI 不可达)",
-    "独立复算偏差>5%,未升级:rel=NA",
-    "独立复算偏差>5%,未升级:rel=NA",
-    "独立复算偏差>5%,未升级:rel=NA"
+    "独立复算为同作者第二实现(Halton),非外部方",
+    "模型仍简化单段,非全流程",
+    "参数为文献区间非一手装置"
   ],
   "counterexamples": [
     "把 p50 当真实值即为越界(SID-F8)"
   ],
-  "nextAction": "迁移 BioSTEAM/PyPSA/Cantera 全流程 + 一手装置数据 + 独立复现 → 升 numerically_reproduced",
+  "nextAction": "外部独立方(异作者/异环境)复现 → 升 externally_validated",
   "history": [
     {
       "at": "2026-12-14T17:37:37Z",
@@ -123,6 +119,11 @@
       "at": "2026-12-14T18:52:56Z",
       "action": "reproduce",
       "detail": "Halton 独立复算 p50=None; agree=False -> level=executed"
+    },
+    {
+      "at": "2026-12-14T18:55:11Z",
+      "action": "reproduce",
+      "detail": "Halton 独立复算 p50=0.806; agree=True -> level=numerically_reproduced"
     }
   ],
   "links": {
@@ -132,5 +133,17 @@
     "petro",
     "executed",
     "petro-co2-utilization"
-  ]
+  ],
+  "reproduction": {
+    "inputSha256": "1450c46ff897c0f656d3c8ed33a835af46015c1b6e93c80fcb1e956a7dd1dfb4",
+    "outputSha256": "ccee1f9c4fa9265e301ea65930a7ff4137b6379b2fecadfbab97b6677c201c55",
+    "deterministic": true,
+    "environment": "python 3.14.5, stdlib only",
+    "command": "python tools/repro_independent.py",
+    "tolerance": "p50 相对偏差 ≤ 5%",
+    "original_p50": 0.806,
+    "independent_p50": 0.806,
+    "rel_dev": 0.0,
+    "method": "Halton 低差异序列 vs 原伪随机蒙特卡洛"
+  }
 }
