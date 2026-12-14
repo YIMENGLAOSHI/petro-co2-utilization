@@ -1,0 +1,74 @@
+{
+  "$schema": "https://github.com/yimeng2026/evidence-schema/blob/main/schemas/evidence-record.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "PETRO-EX-0001",
+  "title": "示例：某路线平准成本主张的证据记录（起步态=generated）",
+  "subject": "在给定输入与模型下，某石油替代路线的平准成本(LCOx)候选值",
+  "level": "generated",
+  "levelClaim": {
+    "permits": [
+      "已登记一个可检验的成本候选与其假设；可供复核"
+    ],
+    "forbids": [
+      "已验证",
+      "成本结论正确",
+      "可推广到未声明边界外"
+    ]
+  },
+  "synthetic": true,
+  "basis": "bootstrap 夹具：未运行任何 TEA/LCA 工具，仅登记候选与判据。",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "LCOx 候选 = TBD €/kg",
+      "status": "untested",
+      "evidenceRefs": []
+    }
+  ],
+  "scope": {
+    "domain": "能源/化工技术经济",
+    "validWithin": "指定电价/碳价/CAPEX 假设区间内",
+    "excluded": [
+      "未声明电价区间",
+      "外推到工业规模"
+    ]
+  },
+  "attestation": {
+    "kind": "self_computed_example",
+    "attester": "petro-bootstrap",
+    "at": "2026-12-14T00:00:00Z",
+    "note": "夹具，非执行证明"
+  },
+  "sources": [
+    {
+      "id": "SRC-1",
+      "label": "待填一手来源(IEA/IRENA/企业白皮书)",
+      "locator": "TBD",
+      "tier": "unknown"
+    }
+  ],
+  "limitations": [
+    "未执行模型",
+    "参数未固定",
+    "来源未定级"
+  ],
+  "counterexamples": [
+    "把该候选当作已验证成本即为越界推断"
+  ],
+  "nextAction": "固定输入+运行工具+登记回执后升 executed；独立复现升 numerically_reproduced",
+  "history": [
+    {
+      "at": "2026-12-14T00:00:00Z",
+      "action": "create",
+      "detail": "bootstrap 生成夹具"
+    }
+  ],
+  "links": {
+    "upstream": "https://github.com/yimeng2026/petro-registry"
+  },
+  "tags": [
+    "example",
+    "energy",
+    "generated"
+  ]
+}
