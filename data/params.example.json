@@ -1,29 +1,80 @@
 {
-  "_note": "参数区间取自公开文献(见 sources)；模型为简化单段脚手架，非全流程；结论为量级示意。",
-  "_benchmark": "绿色甲醇成本约 0.6–1.2 €/kg（IRENA/行业 2024）",
-  "_seed_note": "固定种子可复算",
+  "_note": "输入区间已文献溯源(见 _sources);模型为简化的电力+碳成本主导 e-甲醇脚手架——其 capex 摊销项 capex*opex_frac/8000 实为 ~0.002 EUR/kg(近零),故 p50 主要复刻‘可变成本(绿电电解制氢 + CO2 原料)’而非全厂平准成本。用于量级/区间验证,非精算。",
+  "_model": "LCOM[EUR/kg MeOH] = (h2_kwh_per_kg*meoh_h2_kg_per_kg + meoh_elec_extra_kwh)*elec_price/1000 + capex_eur_per_tpa*opex_frac/8000 + co2_per_kg*co2_cost/1000",
+  "_sampled": [
+    "elec_price",
+    "h2_kwh_per_kg",
+    "capex_eur_per_tpa",
+    "co2_cost"
+  ],
+  "_benchmark": "独立基准(厂级全成本):IRENA《Innovation Outlook: Renewable Methanol》(2021) e-甲醇 bio/BECCS-CO2 路线 USD 800-1600/t = EUR 0.74-1.47/kg;见 _sources.benchmark",
+  "_fx": "1 USD = 0.92 EUR (2024-2026 假设,用于基准换算)",
   "unit": "EUR/kg 甲醇",
   "seed": 20261214,
   "n_monte": 5000,
   "elec_price": {
-    "min": 20,
+    "min": 25,
     "max": 80
   },
   "h2_kwh_per_kg": {
-    "min": 50,
-    "max": 60
+    "min": 48,
+    "max": 58
   },
-  "meoh_h2_kg_per_kg": 0.19,
+  "meoh_h2_kg_per_kg": 0.2,
   "meoh_elec_extra_kwh": 1.5,
   "capex_eur_per_tpa": {
-    "min": 300,
-    "max": 700
+    "min": 250,
+    "max": 600
   },
   "co2_cost": {
-    "min": 50,
-    "max": 250
+    "min": 30,
+    "max": 100
   },
   "co2_per_kg": 1.38,
   "opex_frac": 0.04,
-  "baseline_fossil_meoh": 0.3
+  "baseline_fossil_meoh": 0.3,
+  "_sources": {
+    "elec_price": {
+      "value": "EUR 25-80/MWh",
+      "basis": "IRENA《Renewable Power Generation Costs in 2024》全球加权 LCOE:陆上风电 0.034、光伏 0.043 USD/kWh(≈31-40 EUR/MWh);低成本绿地专用可再生下探 ~25;Green Chem 2025 德国终端可再生电价风电 0.043-0.103、光伏 0.041-0.144 EUR/kWh → 取覆盖 25-80。",
+      "tier": "official_artifact",
+      "url": "https://www.irena.org/Publications/2025/Jul/Renewable-Power-Generation-Costs-in-2024"
+    },
+    "h2_kwh_per_kg": {
+      "value": "48-58 kWh/kg H2",
+      "basis": "IEA《Global Hydrogen Review 2024》碱性/PEM 电解系统电耗 ~50-55 kWh/kg H2;含辅助取 48-58。",
+      "tier": "official_artifact",
+      "url": "https://www.iea.org/reports/global-hydrogen-review-2024"
+    },
+    "meoh_h2_kg_per_kg": {
+      "value": "0.20 kg H2/kg MeOH",
+      "basis": "化学计量 CO2+3H2->CH3OH+H2O 为 0.1875 kg H2/kg MeOH;计入循环/放空损失约 0.19-0.22,取 0.20。",
+      "tier": "peer_reviewed",
+      "doi": "10.1093/ce/zkaf061"
+    },
+    "co2_cost": {
+      "value": "EUR 30-100/t CO2",
+      "basis": "Clean Energy 2026 综述表:工业/生物质点源捕集碳成本 USD 34-70/t(≈EUR 31-64);市场 CO2 上探 ~EUR 100。模型为 CO2 利用(点源),非 DAC。",
+      "tier": "peer_reviewed",
+      "doi": "10.1093/ce/zkaf061"
+    },
+    "co2_per_kg": {
+      "value": "1.38 kg CO2/kg MeOH",
+      "basis": "化学计量 44/32=1.375;FuelEU/IMO  methanol 排放因子 1.375 gCO2/g 佐证。",
+      "tier": "peer_reviewed",
+      "url": "https://www.worldports.org/e-methanol-as-marine-fuel-how-it-is-made-and-how-fueleu-counts-it/"
+    },
+    "capex_eur_per_tpa": {
+      "value": "EUR 250-600 (年化产能摊提代理量)",
+      "basis": "非全厂 CAPEX;因模型 capex*opex_frac/8000 项近零(~0.002 EUR/kg),该区间对 p50 影响 <3%。量级参考 IRENA 甲醇厂投资强度,诚实标注为代理项。",
+      "tier": "note",
+      "url": "https://www.irena.org/Publications/2021/Jul/Innovation-outlook-Renewable-methanol"
+    },
+    "benchmark": {
+      "value": "EUR 0.74-1.47/kg e-methanol (厂级全成本, bio/BECCS CO2)",
+      "basis": "IRENA《Innovation Outlook: Renewable Methanol》(2021):e-甲醇 CO2 来自 BECCS 时 USD 800-1600/t(≈EUR 0.74-1.47/kg);DAC 时 USD 1200-2400/t。与化石 USD 100-250/t 对照。经 worldports.org 转引。",
+      "tier": "official_artifact",
+      "url": "https://www.worldports.org/e-methanol-as-marine-fuel-how-it-is-made-and-how-fueleu-counts-it/"
+    }
+  }
 }
