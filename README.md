@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > **📌 仓库状态** · 🟡 建设中(building) · `Markdown` · 生成 2026-12-14 · **工程线**
-> 🏠 [账户主页](https://github.com/yimeng2026) ｜ 🗂 [全目录 garden-index](https://github.com/yimeng2026/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/yimeng2026/garden-registry)
+> 🏠 [账户主页](https://github.com/YIMENGLAOSHI) ｜ 🗂 [全目录 garden-index](https://github.com/YIMENGLAOSHI/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/YIMENGLAOSHI/garden-registry)
 
 CO2→甲醇/C2+醇/烯烃 开放数据+统一测试标准+TEA
 
