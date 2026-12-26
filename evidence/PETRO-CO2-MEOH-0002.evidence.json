@@ -1,0 +1,155 @@
+{
+  "$schema": "https://github.com/yimeng2026/evidence-schema/blob/main/schemas/evidence-record.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "PETRO-CO2-MEOH-0002",
+  "title": "绿甲醇(CO2 利用)可平准成本 文献溯源重建 + 独立文献基准交叉验证",
+  "subject": "简化电力+碳成本主导 LCO 模型:输入(电价/电解电耗/CO2 成本等)独立取自权威来源;输出 p50 与另一独立发表(e-甲醇厂级)成本区间交叉核对",
+  "level": "numerically_reproduced",
+  "levelClaim": {
+    "permits": [
+      "模型存在不确定性分布且可被独立第二实现(Halton)复现",
+      "输入参数各自有可定位的权威出处"
+    ],
+    "forbids": [
+      "p50 落在独立发表的厂级全成本基准带内(当前 p50 越界)",
+      "p50 为精确工业值",
+      "宣称已达外部验证(本记录维持第4级)"
+    ]
+  },
+  "synthetic": false,
+  "basis": "python 实执行 tools/methanol_lcox.py 与 tools/repro_independent.py;参数溯源见 data/params.example.json:_sources;源/参数/结果哈希登记;区间取公开权威来源。",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "模型有不确定性分布(p10/p50/p90)",
+      "status": "supported",
+      "evidenceRefs": [
+        "MC-1"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "Halton 第二实现与原 MC p50 一致(rel_dev 0.00% <= 5%)",
+      "status": "supported",
+      "evidenceRefs": [
+        "RP-1"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "p50=0.725 EUR/kg methanol 落于独立厂级基准带 [0.74, 1.47] 内",
+      "status": "refuted",
+      "evidenceRefs": []
+    },
+    {
+      "id": "C4",
+      "text": "p50 为精确工业/单一真实成本值",
+      "status": "refuted",
+      "evidenceRefs": []
+    }
+  ],
+  "scope": {
+    "domain": "EUR/kg methanol 平准成本,电力/碳主导简化模型",
+    "validWithin": "当前近产厂级、可再生电力+电解、无碳税情景的量级区间验证",
+    "excluded": [
+      "单一精算值",
+      "2050 远期降本情景",
+      "碳税/补贴情景",
+      "下游运输/加注"
+    ]
+  },
+  "sources": [
+    {
+      "id": "EXT-1",
+      "kind": "external_benchmark",
+      "tier": "official_artifact",
+      "title": "IRENA Innovation Outlook: Renewable Methanol (2021) — e-methanol, bio/BECCS CO2",
+      "url": "https://www.worldports.org/e-methanol-as-marine-fuel-how-it-is-made-and-how-fueleu-counts-it/",
+      "value": "USD 800-1600/t = EUR 0.74-1.47/kg (plant-level)"
+    },
+    {
+      "id": "SRC-ELEC",
+      "kind": "input_parameter",
+      "tier": "official_artifact",
+      "title": "IRENA Renewable Power Generation Costs in 2024",
+      "url": "https://www.irena.org/Publications/2025/Jul/Renewable-Power-Generation-Costs-in-2024",
+      "value": "onshore wind 0.034, solar PV 0.043 USD/kWh (global weighted avg)"
+    },
+    {
+      "id": "SRC-H2",
+      "kind": "input_parameter",
+      "tier": "official_artifact",
+      "title": "IEA Global Hydrogen Review 2024",
+      "url": "https://www.iea.org/reports/global-hydrogen-review-2024",
+      "value": "electrolysis ~50-55 kWh/kg H2"
+    },
+    {
+      "id": "SRC-CO2",
+      "kind": "input_parameter",
+      "tier": "peer_reviewed",
+      "title": "Zhang et al., Techno-economic analysis of renewable methanol, Clean Energy 10(1):56 (2026)",
+      "doi": "10.1093/ce/zkaf061",
+      "value": "point-source CO2 capture USD 34-70/t; elec 60-70% of cost"
+    }
+  ],
+  "attestation": {
+    "kind": "machine_receipt",
+    "attester": "petro self-run",
+    "at": "2026-12-14T15:30:44Z",
+    "note": "本机真实执行;同作者第二实现(Halton);外部基准为独立权威来源。"
+  },
+  "machineCheck": {
+    "id": "MC-1",
+    "tool": "python",
+    "version": "3.14.5",
+    "command": "python tools/methanol_lcox.py",
+    "workingDirectory": "petro-co2-utilization",
+    "sourceSha256": "34d31411848cee74ad681da8edb287087928072ec41d427c0db7d33db90a704f",
+    "paramsSha256": "d1e089466a877691137b33dfd4be3b3562442cf9ea167d9f3cc49d42155a788b",
+    "receiptPayload": {
+      "exitCode": 0,
+      "result": {
+        "p10": 0.459,
+        "p50": 0.725,
+        "p90": 0.995,
+        "mean": 0.727,
+        "unit": "EUR/kg 甲醇",
+        "seed": 20261214,
+        "n_monte": 5000,
+        "verdict": "占位参数下甲醇 LCOx p50=0.72 EUR/kg，为化石甲醇(0.30)的约 2.4×；参数偏乐观,真实PtX区间更高 —— 演示脚手架,非事实"
+      }
+    },
+    "attested": false,
+    "mock": false
+  },
+  "reproduction": {
+    "id": "RP-1",
+    "inputSha256": "d1e089466a877691137b33dfd4be3b3562442cf9ea167d9f3cc49d42155a788b",
+    "outputSha256": "a8427c760e5ea45e26d86bf48a319fa9d9cb6199f82ff39d278112c0d2051564",
+    "deterministic": true,
+    "environment": "python 3.14.5, stdlib only",
+    "command": "python tools/repro_independent.py",
+    "tolerance": "p50 相对偏差 <= 5%",
+    "original_p50": 0.725,
+    "independent_p50": 0.725,
+    "rel_dev": 0.0,
+    "method": "Halton 低差异 vs 伪随机蒙特卡洛"
+  },
+  "externalValidation": {
+    "id": "EXT-CHK-1",
+    "claim": "model p50 falls within independently-reported EUR/kg methanol plant-level cost band",
+    "model_p50": 0.725,
+    "unit": "EUR/kg methanol",
+    "bands": {
+      "irena_emethanol_beccs": [
+        0.736,
+        1.472
+      ],
+      "harris_emeoh": 1.45
+    },
+    "within_primary": false,
+    "verdict": "out_of_band",
+    "fx_assumption": "1 USD = 0.92 EUR",
+    "method": "独立来源区间交叉核对;输入参数与基准来自不同来源集合以避免循环。"
+  }
+}
